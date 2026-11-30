@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Why Ibiza</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Why Ibiza: private villas, quiet coves, and nights out if you want them. For families and friends alike.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=Geist+Mono:wght@400&display=swap">
+<style>
+/* Layout: the Royal Agency landing grammar — black ground, ivory serif display, mono spec labels —
+   used as an argument: thesis hero → five sourced figures → the two islands → who it suits → access → season → why us → sources. */
+:root{
+  --ink:#080807; --ink-2:#121110; --ivory:#f1ede4; --mute:rgba(241,237,228,.58); --faint:rgba(241,237,228,.36);
+  --line:rgba(241,237,228,.14); --amber:#d6a560; --sea:#73b6bf; --rose:#d98a95;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Inter Tight",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut-l:max(24px,env(safe-area-inset-left,0px)); --gut-r:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+@media (max-width:600px){:root{--gut-l:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px))}}
+.spec{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+em{font-style:italic}
+sup a{font-family:var(--mono);font-size:10px;color:var(--faint);text-decoration:none;margin-left:2px}
+sup a:hover{color:var(--ivory)}
+:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:5;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mark{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.mark b{font-family:var(--sans);font-weight:500;letter-spacing:.38em;font-size:12px}
+.mark span{font-family:var(--mono);font-size:8px;letter-spacing:.42em;color:var(--mute);margin-top:5px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border:1px solid rgba(241,237,228,.4);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{border-color:var(--ivory)}
+.btn.solid{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn.solid:hover{background:transparent;color:var(--ivory)}
+.btn.glass{background:rgba(8,8,7,.45);backdrop-filter:blur(10px)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,980px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 22s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,7,.55) 0%,rgba(8,8,7,.15) 55%,rgba(8,8,7,0) 100%),linear-gradient(180deg,rgba(8,8,7,.5) 0%,rgba(8,8,7,0) 28%,rgba(8,8,7,.25) 58%,var(--ink) 100%)}
+.hero img{object-position:55% 40%}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:160px;padding-bottom:72px}
+.hero h1{font-size:clamp(46px,7.6vw,124px);line-height:.92;margin:22px 0 34px;max-width:none}
+.hero h1>span{display:block}
+.nw{white-space:nowrap}
+.hero h1 em{display:block}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.hero-foot p{max-width:46ch;margin:0;color:rgba(241,237,228,.82);font-size:17px}
+.coord{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mute);text-align:right;line-height:1.9}
+
+/* thesis */
+.thesis{padding-block:120px 40px}
+.thesis p{font-family:var(--serif);font-size:clamp(30px,4.1vw,58px);line-height:1.08;max-width:22ch;margin:22px 0 0;color:var(--ivory)}
+.thesis p span{color:var(--faint)}
+
+/* figures */
+.figures{padding-block:72px 120px}
+.figgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:28px}
+.fig{padding:26px 24px 8px 0;border-right:1px solid var(--line);min-width:0}
+.fig+.fig{padding-left:24px}
+.fig:last-child{border-right:0}
+.fig .spec{font-size:10px}
+.fig .n{font-family:var(--serif);font-size:clamp(54px,5.6vw,92px);line-height:.95;margin:22px 0 18px;font-variant-numeric:lining-nums;white-space:nowrap}
+.fig .n small{font-size:.42em;margin-left:4px;color:var(--mute)}
+.fig p{margin:0;color:var(--mute);font-size:14px;max-width:30ch}
+.c-amber{color:var(--amber)}.c-sea{color:var(--sea)}.c-rose{color:var(--rose)}
+
+/* two islands */
+.two{display:grid;grid-template-columns:1fr 1fr;min-height:760px}
+.side{position:relative;display:flex;align-items:flex-end;overflow:hidden;min-width:0}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.side:hover img{transform:scale(1.035)}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,7,.25),rgba(8,8,7,.15) 35%,rgba(8,8,7,.92))}
+.side .in{position:relative;z-index:2;padding:48px 40px;max-width:560px}
+.side h3{font-size:clamp(44px,4.6vw,72px);line-height:.95;margin:16px 0 18px}
+.side ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.side li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;font-size:15px;color:rgba(241,237,228,.85)}
+.side li .spec{flex:0 0 112px;font-size:10px;padding-top:4px}
+.bridge{border-block:1px solid var(--line)}
+.bridge .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:26px;flex-wrap:wrap}
+.bridge p{margin:0;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px)}
+.bridge p em{color:var(--sea)}
+
+/* who */
+.who{padding-block:130px 110px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:56px}
+.head h2{font-size:clamp(44px,5.6vw,88px);line-height:.95}
+.head p{margin:0;color:var(--mute);font-size:15px}
+.profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prof{border-top:1px solid var(--ivory);padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.prof h3{font-size:34px;line-height:1}
+.prof p{margin:0;color:var(--mute);font-size:14.5px}
+.prof dl{margin:auto 0 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;padding-top:14px;border-top:1px solid var(--line)}
+.prof dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.prof dd{margin:0;font-size:13.5px}
+
+/* access */
+.access{position:relative;padding-block:120px;overflow:hidden;background:var(--ink-2)}
+.access>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.access::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(8,8,7,.55) 70%,rgba(8,8,7,.3));z-index:1}
+.access .wrap{position:relative;z-index:2}
+.acc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}
+.routes{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.routes caption{text-align:left;padding-bottom:14px}
+.routes td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.routes td:first-child{font-family:var(--serif);font-size:28px;line-height:1}
+.routes td.bar{width:42%;padding-inline:18px}
+.routes .track{height:1px;background:var(--line);position:relative}
+.routes .track i{position:absolute;left:0;top:-1px;height:3px;background:var(--ivory)}
+.routes td:last-child{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+.routes tr.new td:first-child{color:var(--amber)}
+.routes tr.new .track i{background:var(--amber)}
+.note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);margin-top:16px;line-height:1.7}
+.ground{display:grid;gap:0;border-top:1px solid var(--line);margin-top:14px}
+.ground div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ground b{font-weight:400}
+.ground span{font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap}
+.newroute{margin-top:40px;padding:22px 24px;border:1px solid rgba(214,165,96,.45);background:rgba(8,8,7,.55)}
+.newroute .spec{color:var(--amber)}
+.newroute p{margin:10px 0 0;font-size:15px}
+
+/* season */
+.season{padding-block:130px 90px}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.m{padding:20px 18px 26px 0;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;gap:12px}
+.m+.m{padding-left:18px}
+.m:last-child{border-right:0}
+.m h3{font-size:46px;line-height:1}
+.heat{display:flex;gap:3px}
+.heat i{flex:1;height:4px;background:var(--line)}
+.heat i.on{background:var(--ivory)}
+.m.peak .heat i.on{background:var(--rose)}
+.m.best .heat i.on{background:var(--sea)}
+.m p{margin:0;font-size:14px;color:var(--mute)}
+.m .t{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;margin-top:auto}
+.tag{align-self:flex-start;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 7px;border:1px solid currentColor}
+.advice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:56px}
+.advice div{background:var(--ink-2);padding:24px;border:1px solid var(--line)}
+.advice b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05;margin:12px 0 8px}
+.advice p{margin:0;font-size:14px;color:var(--mute)}
+
+/* heritage */
+.heritage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-block:1px solid var(--line)}
+.heritage figure{margin:0;min-height:560px;position:relative}
+.heritage figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heritage .txt{padding:80px max(40px,var(--gut-r)) 80px 64px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.heritage h2{font-size:clamp(40px,4.4vw,68px);line-height:.98}
+.heritage p{margin:0;color:var(--mute);max-width:52ch}
+.heritage ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.heritage li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+
+/* why us + cta */
+.cta{position:relative;padding-block:150px 130px;text-align:center;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;bottom:-260px;width:1100px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,165,96,.22),transparent);pointer-events:none}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(48px,6.6vw,104px);line-height:.95;margin:22px auto 26px;max-width:14ch}
+.cta p{max-width:54ch;margin:0 auto 40px;color:var(--mute);font-size:17px}
+.scarce{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:0 auto 56px;border-block:1px solid var(--line);text-align:left}
+.scarce div{padding:22px 22px 22px 0;min-width:0}
+.scarce div+div{padding-left:22px;border-left:1px solid var(--line)}
+.scarce b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 6px}
+.scarce p{margin:0;font-size:14px}
+.ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* sources */
+.sources{padding-block:56px 40px;border-top:1px solid var(--line)}
+.sources ol{margin:18px 0 0;padding-left:20px;columns:2;column-gap:48px;font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--faint)}
+.sources li{break-inside:avoid;margin-bottom:8px}
+.sources a{color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 36px;border-top:1px solid var(--line)}
+
+
+/* comparison */
+.cmpsec{padding-block:120px 40px}
+.cmpwrap{overflow-x:auto;margin-top:8px}
+.cmp{width:100%;min-width:760px;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1;padding-bottom:18px;border-bottom:1px solid var(--ivory)}
+.cmp thead th:first-child{width:16%}
+.cmp tbody th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding-top:24px}
+.cmp td{font-size:15px;color:var(--mute);width:28%}
+.cmp td.ibz,.cmp th.ibz{color:var(--ivory);background:rgba(241,237,228,.045);padding-left:20px}
+.cmp thead th.ibz{color:var(--amber)}
+.cmp td.ibz b{font-weight:500;display:block;margin-bottom:2px}
+.cmp sup a{font-size:9px}
+
+
+/* glance */
+.glance{padding-block:120px 40px}
+.gl{margin:0;border-top:1px solid var(--ivory)}
+.gl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);padding-top:8px}
+.gl dd{margin:0;color:var(--mute);font-size:15px}
+.gl dd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.05;color:var(--ivory);margin-bottom:6px}
+@media (max-width:700px){.gl div{grid-template-columns:1fr;gap:8px}.gl dt{padding-top:0}}
+
+/* responsive */
+@media (max-width:1100px){
+  .figgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fig:nth-child(3){border-right:0}
+  .fig:nth-child(4){padding-left:0}
+  .fig:nth-child(n+4){border-top:1px solid var(--line)}
+  .profiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .m:nth-child(3){border-right:0}
+  .m:nth-child(4){padding-left:0}
+  .m:nth-child(n+4){border-top:1px solid var(--line)}
+  .acc-grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .two{grid-template-columns:1fr;min-height:0}
+  .side{min-height:620px}
+  .side .in{padding:40px var(--gut-r) 40px var(--gut-l)}
+  .head{grid-template-columns:1fr}
+  .heritage{grid-template-columns:1fr}
+  .heritage figure{min-height:380px}
+  .heritage .txt{padding:56px var(--gut-r) 64px var(--gut-l)}
+  .advice{grid-template-columns:1fr}
+  .scarce{grid-template-columns:1fr}
+  .scarce div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .sources ol{columns:1}
+  .hero-foot{grid-template-columns:1fr}
+  .coord{text-align:left}
+}
+@media (max-width:600px){
+  .figgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig{border-right:0!important;padding-left:0!important;padding-right:12px;border-top:1px solid var(--line)}
+  .fig:first-child{border-top:0}
+  .fig:last-child{grid-column:1/-1}
+  .profiles{grid-template-columns:1fr}
+  .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m{border-right:0!important;padding-left:0!important;border-top:1px solid var(--line)}
+  .m:nth-child(-n+2){border-top:0}
+  .routes td:first-child{font-size:22px}
+  .routes td.bar{width:30%;padding-inline:10px}
+  .heritage ul{grid-template-columns:1fr}
+  .nav .btn.hide-s{display:none}
+  .hero .wrap{padding-bottom:48px}
+}
+
+@media (max-width:700px){
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody{display:block}
+  .cmp tr{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding-block:18px}
+  .cmp th,.cmp td{border:0;padding:0;width:auto}
+  .cmp tbody th{padding:0 0 10px}
+  .cmp td{order:2;font-size:13.5px;padding:6px 0 0}
+  .cmp td::before{content:attr(data-l) ": ";color:var(--faint)}
+  .cmp td.ibz{order:1;padding:14px 16px;margin-bottom:6px;font-size:14.5px}
+  .cmp td.ibz::before{content:"Ibiza";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero img{transform:none}}
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="https://web-royal-concierge.vercel.app/landing-1" aria-label="Royal Agency home"><b>ROYAL</b><span>AGENCY</span></a>
+    <div style="display:flex;gap:8px">
+      <a class="btn glass hide-s" href="https://web-royal-concierge.vercel.app/landing-1">The Agency</a>
+      <a class="btn solid" href="https://web-royal-concierge.vercel.app/landing-1#join">Inquire</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="images/es-vedra.webp" alt="Cala d'Hort and the island of Es Vedrà at sunset, on Ibiza's southwest coast">
+  <div class="wrap">
+    <div class="spec">Why Ibiza?</div>
+    <h1><span>Private villas.</span><span>Quiet coves.</span><em>Nights out, if you want them.</em></h1>
+    <div class="hero-foot">
+      <p>Ibiza is a Spanish island in the Mediterranean, two hours by plane from most of Europe. Families come for the private villas, the clear water, and the quiet north coast. Others come for the best nightlife in the world. Most do a little of both, and everything is within an hour's drive.</p>
+      <div class="coord">38°58′N 1°26′E<br>221 SQ MI · BALEARIC ISLANDS, SPAIN</div>
+    </div>
+  </div>
+</section>
+
+<section class="glance wrap" aria-labelledby="gl-h">
+  <div class="head">
+    <h2 id="gl-h">The island <em>at a glance</em></h2>
+    <p>What you'll find when you get here, whether you're coming with the kids or with friends.</p>
+  </div>
+  <dl class="gl">
+    <div><dt>The sea</dt><dd><b>Water clear enough to pass for the Caribbean</b>Protected seagrass meadows keep it that way, and Formentera's white-sand beaches are 30 minutes away by boat.<sup><a href="#s2">2</a></sup></dd></div>
+    <div><dt>The space</dt><dd><b>About 221 square miles</b>Room for a quiet north of pine forests and farmhouses, far from the busy south.<sup><a href="#s5">5</a></sup></dd></div>
+    <div><dt>The history</dt><dd><b>A UNESCO World Heritage Site</b>Dalt Vila, a walled hilltop town founded by the Phoenicians 2,700 years ago.<sup><a href="#s2">2</a></sup></dd></div>
+    <div><dt>Getting in</dt><dd><b>15 minutes from the airport to town</b>With the first nonstop flights from New York starting in May 2027.<sup><a href="#s4">4</a></sup></dd></div>
+    <div><dt>The nights</dt><dd><b>Three of the world's top four clubs</b>For the nights you want them, including the #1 club in the world, according to DJ Mag's 2026 poll.<sup><a href="#s1">1</a></sup></dd></div>
+  </dl>
+</section>
+
+<section class="figures wrap" aria-labelledby="fig-h">
+  <div class="spec" id="fig-h">Ibiza by the numbers</div>
+  <div class="figgrid">
+    <div class="fig">
+      <div class="spec c-sea">UNESCO World Heritage</div>
+      <div class="n">1999</div>
+      <p>The year UNESCO named Ibiza a World Heritage Site, covering its old town, its seagrass meadows, and its Phoenician ruins.<sup><a href="#s2">2</a></sup></p>
+    </div>
+    <div class="fig">
+      <div class="spec c-amber">First U.S. nonstop</div>
+      <div class="n">2027</div>
+      <p>United launches Newark to Ibiza on May 31, 2027, with four flights a week through early October.<sup><a href="#s4">4</a></sup></p>
+    </div>
+    <div class="fig">
+      <div class="spec c-sea">End to end</div>
+      <div class="n">~28<small>mi</small></div>
+      <p>The length of the whole island. Every villa, marina, and club is within an hour's drive.<sup><a href="#s5">5</a></sup></p>
+    </div>
+    <div class="fig">
+      <div class="spec c-rose">Private aviation</div>
+      <div class="n">6,504</div>
+      <p>Private aircraft landings in 2023, second only to Mallorca in all of Spain.<sup><a href="#s3">3</a></sup></p>
+    </div>
+    <div class="fig">
+      <div class="spec c-amber">World's best club</div>
+      <div class="n">#1</div>
+      <p>[UNVRS] was voted the best club in the world in DJ Mag's 2026 Top 100 Clubs poll. An Ibiza club has held the top spot five years running.<sup><a href="#s1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="two" aria-label="The two sides of Ibiza">
+  <article class="side">
+    <img src="images/senderismo.webp" alt="A hiker at sunrise in a sea cave on Ibiza's coast">
+    <div class="in">
+      <div class="spec c-sea">North &amp; east</div>
+      <h3>The Ibiza<br><em>no one tells you about.</em></h3>
+      <ul>
+        <li><span class="spec">Landscape</span>Pine-covered hills, old farmhouses, olive and almond groves</li>
+        <li><span class="spec">Beaches</span>Small coves with no beach club and no music</li>
+        <li><span class="spec">Pace</span>Sunrise hikes, village squares, long lunches</li>
+        <li><span class="spec">Best for</span>Families, privacy, slow summers</li>
+      </ul>
+    </div>
+  </article>
+  <article class="side">
+    <img src="images/vip-unvrs.webp" alt="The crowd at [UNVRS] Ibiza">
+    <div class="in">
+      <div class="spec c-amber">South &amp; west</div>
+      <h3>The Ibiza<br><em>you've heard about.</em></h3>
+      <ul>
+        <li><span class="spec">Nightlife</span>[UNVRS], Ushuaïa, Hï, Pacha, Amnesia, DC-10</li>
+        <li><span class="spec">Dining</span>Marina Botafoch, Ibiza Town, sunset in Sant Antoni</li>
+        <li><span class="spec">On the water</span>Yacht days from Marina Ibiza to Formentera</li>
+        <li><span class="spec">Best for</span>Celebrations, groups, the big weeks of summer</li>
+      </ul>
+    </div>
+  </article>
+</section>
+<div class="bridge">
+  <div class="wrap">
+    <p>Most of our clients do both. <em>A quiet villa in the north, a night out in the south.</em></p>
+    <span class="spec">Formentera · 30 min by boat from Ibiza Town</span>
+  </div>
+</div>
+
+<section class="who wrap" aria-labelledby="who-h">
+  <div class="head">
+    <h2 id="who-h">Who it's <em>for</em></h2>
+    <p>The same island feels completely different depending on who's traveling. These are the four trips we plan most, from a family summer to a milestone celebration, and where we'd base each one.</p>
+  </div>
+  <div class="profiles">
+    <div class="prof">
+      <span class="spec">01 · Family</span>
+      <h3>The family summer</h3>
+      <p>Two to three weeks, kids of all ages, a calm home base, and one big night out for the grown-ups.</p>
+      <dl><dt>Base</dt><dd>A villa in the north or east with a private cove</dd><dt>When</dt><dd>Late June or early September</dd><dt>Days</dt><dd>A boat day to Formentera, sea caves, a private chef at the villa</dd></dl>
+    </div>
+    <div class="prof">
+      <span class="spec">02 · Celebration</span>
+      <h3>The big birthday</h3>
+      <p>A milestone birthday or anniversary for 10 to 20 guests, with reservations at the best restaurants and nightclubs on the island already locked in.</p>
+      <dl><dt>Base</dt><dd>An estate in the southwest, near Ibiza Town</dd><dt>When</dt><dd>July to mid-August</dd><dt>Days</dt><dd>A villa party, dinner at the best restaurants, a night at the club, a day on a yacht</dd></dl>
+    </div>
+    <div class="prof">
+      <span class="spec">03 · Couple</span>
+      <h3>The getaway</h3>
+      <p>A week of swimming, hiking, and great dinners. The nightlife is there if you want it.</p>
+      <dl><dt>Base</dt><dd>A clifftop villa or a boutique farmhouse</dd><dt>When</dt><dd>May or late September</dd><dt>Days</dt><dd>A sunrise hike, sailing, cooking with a private chef</dd></dl>
+    </div>
+    <div class="prof">
+      <span class="spec">04 · Work</span>
+      <h3>The working summer</h3>
+      <p>You're on European time and two hours from London, Paris, or Geneva for a meeting. Back in time for dinner.</p>
+      <dl><dt>Base</dt><dd>A villa with a home office, near the airport</dd><dt>When</dt><dd>June through September</dd><dt>Days</dt><dd>Flights arranged on short notice, a driver and security on call</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section class="access" aria-labelledby="acc-h">
+  <img src="images/global-8000-coast.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:48px">
+      <h2 id="acc-h">Closer than <em>you think</em></h2>
+      <p>Ibiza's airport is 15 minutes from Ibiza Town. Most of Europe is a two-hour flight away, and New York and Dubai are a single nonstop leg.</p>
+    </div>
+    <div class="acc-grid">
+      <table class="routes">
+        <caption class="spec">By private plane · approx. flight time</caption>
+        <tbody>
+          <tr><td>Madrid</td><td class="bar"><div class="track"><i style="width:15%"></i></div></td><td>1 hr 10 min</td></tr>
+          <tr><td>Geneva</td><td class="bar"><div class="track"><i style="width:23%"></i></div></td><td>1 hr 45 min</td></tr>
+          <tr><td>Paris</td><td class="bar"><div class="track"><i style="width:26%"></i></div></td><td>1 hr 55 min</td></tr>
+          <tr><td>London</td><td class="bar"><div class="track"><i style="width:31%"></i></div></td><td>2 hr 20 min</td></tr>
+          <tr><td>Dubai</td><td class="bar"><div class="track"><i style="width:83%"></i></div></td><td>6 hr 15 min</td></tr>
+          <tr class="new"><td>New York</td><td class="bar"><div class="track"><i style="width:100%"></i></div></td><td>7 hr 30 min</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <span class="spec">On the island · approx. drive from the airport</span>
+        <div class="ground">
+          <div><b>Ibiza Town &amp; the marinas</b><span>15 min</span></div>
+          <div><b>Sant Antoni &amp; the west coast</b><span>25 min</span></div>
+          <div><b>Santa Eulària &amp; the east coast</b><span>25 min</span></div>
+          <div><b>Sant Joan &amp; the north</b><span>35–40 min</span></div>
+          <div><b>Formentera, by boat</b><span>30–45 min</span></div>
+        </div>
+        <div class="newroute">
+          <span class="spec">New in 2027</span>
+          <p>The first-ever scheduled nonstop from the U.S.: United, Newark to Ibiza, starting May 31, 2027. Four flights a week, pending government approval.<sup><a href="#s4">4</a></sup></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Flight and drive times are estimates for planning purposes, not schedules. Flight times assume a midsize or long-range private aircraft; actual times vary with aircraft, wind, and traffic.</p>
+  </div>
+</section>
+
+<section class="season wrap" aria-labelledby="sea-h">
+  <div class="head">
+    <h2 id="sea-h">When to <em>go</em></h2>
+    <p>The season runs from the club openings in May to the closing parties in October. Demand and prices peak in July and August. September is our favorite month.</p>
+  </div>
+  <div class="months">
+    <div class="m">
+      <span class="spec">May</span><h3>Openings</h3>
+      <div class="heat" aria-label="Demand 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <p>Clubs and beach restaurants open. The island is green and the coves are empty.</p>
+      <span class="t">WATER 66°F / 19°C</span>
+    </div>
+    <div class="m">
+      <span class="spec">June</span><h3>Long days</h3>
+      <div class="heat" aria-label="Demand 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <p>Opening parties, the longest evenings of the year, and villas still available.</p>
+      <span class="t">WATER 72°F / 22°C</span>
+    </div>
+    <div class="m peak">
+      <span class="tag c-rose">Peak</span><h3>July</h3>
+      <div class="heat" aria-label="Demand 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <p>The island at full speed. The best villas and boats book up early.</p>
+      <span class="t">WATER 77°F / 25°C</span>
+    </div>
+    <div class="m peak">
+      <span class="tag c-rose">Peak</span><h3>August</h3>
+      <div class="heat" aria-label="Demand 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <p>Hottest, busiest, and most expensive. Book it months ahead.</p>
+      <span class="t">WATER 79°F / 26°C</span>
+    </div>
+    <div class="m best">
+      <span class="tag c-sea">Our pick</span><h3>September</h3>
+      <div class="heat" aria-label="Demand 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <p>The warmest water, softer light, smaller crowds, and the clubs are still open.</p>
+      <span class="t">WATER 77°F / 25°C</span>
+    </div>
+    <div class="m">
+      <span class="spec">October</span><h3>Closings</h3>
+      <div class="heat" aria-label="Demand 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <p>Closing parties, then the island slows down and goes back to the locals.</p>
+      <span class="t">WATER 72°F / 22°C</span>
+    </div>
+  </div>
+  <p class="note">Water temperatures are typical monthly averages, rounded. The demand bars reflect our own read on the season, not published data.</p>
+  <div class="advice">
+    <div><span class="spec">Villas</span><b>Lock it in by early spring</b><p>For July and August, the best villas are usually booked months in advance. The sooner you reach out, the more options you'll have.</p></div>
+    <div><span class="spec">Yachts &amp; slips</span><b>Book it with the villa</b><p>Larger yacht charters and marina slips are limited in peak weeks. We hold both for your dates.</p></div>
+    <div><span class="spec">Restaurants &amp; nightclubs</span><b>Book the week, not the night</b><p>The best restaurants fill up weeks ahead in summer, and the biggest club nights follow each club's summer lineup. We book both and build your week around them.</p></div>
+  </div>
+</section>
+
+<section class="heritage" aria-labelledby="her-h">
+  <figure><img src="images/dalt-vila.webp" alt="Dalt Vila, Ibiza's walled old town, lit up at dusk above the harbor" style="object-position:28% 50%"></figure>
+  <div class="txt">
+    <span class="spec c-sea">More than nightlife</span>
+    <h2 id="her-h">An island with <em>2,700 years</em> of history</h2>
+    <p>The Phoenicians founded Ibiza Town around 650 BC. Its walled old town, Dalt Vila, is one of the best-preserved Renaissance fortresses in the Mediterranean. It's a UNESCO World Heritage Site, along with the seagrass meadows that keep the water between Ibiza and Formentera so clear.<sup><a href="#s2">2</a></sup></p>
+    <ul>
+      <li>Dalt Vila, the walled old town</li>
+      <li>Ses Salines salt flats nature reserve</li>
+      <li>Seagrass meadows between Ibiza and Formentera</li>
+      <li>The Phoenician settlement at Sa Caleta</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta" id="plan" aria-labelledby="cta-h">
+  <div class="wrap">
+    <span class="spec">Why plan with us</span>
+    <h2 id="cta-h">Ibiza is easy to love. <em>Hard to book well.</em></h2>
+    <p>The best villas, yachts, restaurants, and nightclubs on the island are limited, and everyone wants them in July and August. We lock them in early and run everything as one trip, with one point of contact.</p>
+    <div class="scarce">
+      <div><span class="spec c-amber">One contact</span><b>One call for everything</b><p>Villa, yacht, flights, restaurants, nightclubs, drivers, and security, all under one plan.</p></div>
+      <div><span class="spec c-sea">On the ground</span><b>24/7, all season</b><p>Our team is on the island from opening week to closing week.</p></div>
+      <div><span class="spec c-rose">Privacy</span><b>Discreet by default</b><p>Security, NDAs, and low-profile arrivals, handled as standard.</p></div>
+    </div>
+    <div class="ctas">
+      <a class="btn solid" href="https://web-royal-concierge.vercel.app/landing-1#join">Start planning ↗</a>
+      <a class="btn" href="https://web-royal-concierge.vercel.app/landing-1">See a sample week</a>
+    </div>
+  </div>
+</section>
+
+<section class="sources wrap" aria-labelledby="src-h">
+  <span class="spec" id="src-h">Sources</span>
+  <ol>
+    <li id="s1">DJ Mag Top 100 Clubs 2026 (April 2026): [UNVRS] #1, Ushuaïa Ibiza #3, Hï Ibiza #4. Hï Ibiza was #1 in the four previous polls. <a href="https://djmag.com/TOP100CLUBS" target="_blank" rel="noopener">djmag.com</a> · <a href="https://www.ibiza-spotlight.com/magazine/2026/04/unvrs-takes-crown-dj-mag-top-club-2026-goes-ibizas-new-giant" target="_blank" rel="noopener">Ibiza Spotlight</a></li>
+    <li id="s2">UNESCO World Heritage List, "Ibiza, Biodiversity and Culture," inscribed December 1999. <a href="https://whc.unesco.org/en/list/417" target="_blank" rel="noopener">whc.unesco.org/en/list/417</a></li>
+    <li id="s3">Private aircraft landings at Ibiza Airport in 2023, as reported by the Balearic press. <a href="https://en.arabalears.cat/society/ibiza-has-invented-ultraturismo-or-how-to-be-rich-and-poor-at-the-same-time_1_5758637.html" target="_blank" rel="noopener">Ara Balears</a></li>
+    <li id="s4">United Airlines, Newark to Ibiza starting May 31, 2027, four flights a week on the A321XLR. Announced August 25, 2026, pending government approval. <a href="https://www.ibiza-spotlight.com/magazine/2026/08/united-airlines-connect-ibiza-directly-new-york-2027" target="_blank" rel="noopener">Ibiza Spotlight</a> · <a href="https://djmag.com/news/first-ever-nonstop-us-flights-ibiza-announced-2027" target="_blank" rel="noopener">DJ Mag</a></li>
+    <li id="s5">Island size: Ibiza is about 28 miles (45 km) long and 221 square miles (572 km²). General geographic reference.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="https://web-royal-concierge.vercel.app/landing-1"><b>ROYAL</b><span>AGENCY</span></a>
+    <span class="spec">Ibiza · Formentera</span>
+  </div>
+</footer>
+
+</body>
+</html>
