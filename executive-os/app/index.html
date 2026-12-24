@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive OS</title>
+<meta name="claude:search" content="A private executive operating system: a CRM of people and organisations, a relationship network map, deal pipelines, projects, tasks and delegations, family and personal goals, with an assistant and a review inbox. White, sober layout with a dark side menu. Also known as a personal CRM, chief of staff dashboard or GTD system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Principal"><a class="brand" href="#dashboard">Executive OS</a><div id="links"></div></nav>
+<div id="col">
+<header id="bar"><label class="find"><span class="vh">Buscar</span><input id="q" type="search" placeholder="Buscar persona, empresa, deal…  ( / )" autocomplete="off"></label><div id="hits" hidden></div>
+<label><span class="vh">Ámbito</span><select id="scope"></select></label><button id="sync" class="btn">Sincronizar</button></header>
+<main id="view" tabindex="-1"><p class="load">Abriendo tus datos…</p></main>
+</div>
+<div id="veil" hidden></div><aside id="sheet" role="dialog" aria-modal="true" aria-label="Ficha" hidden></aside>
+<div id="toast" role="status" aria-live="polite"></div><div id="tip" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

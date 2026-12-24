@@ -1,0 +1,17 @@
+// Datos 100 % ficticios.
+const D=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+export function seed(n=60){ const s={people:{},orgs:{},deals:{},projects:{},tasks:{},links:{},goals:{},events:{},reviews:{},meta:{},overrides:{},log:{},backups:{}};
+  const R=['amigo','familia','inversor','cliente','asesor','equipo','social'],C=['Madrid','Londres','New York','Abu Dhabi','Lisboa','Dubai'];
+  for(let i=0;i<8;i++) s.orgs['org-'+i]={name:'Organización '+i,type:'fondo',evidence:[]};
+  for(let i=0;i<n;i++) s.people['p'+i]={name:'Persona '+String.fromCharCode(65+i%26)+i,title:'Cargo '+i%5,orgs:['org-'+i%8],city:C[i%6],country:'España',relation:[R[i%7]],circles:[['amigos','familia','trabajo','deporte','colegio'][i%5]],impPersonal:i%6,impPro:(i*3)%6,lastContact:D(-i*3),confidence:'media',inferred:['impPersonal'],evidence:[{s:i%2?'whatsapp':'outlook',ref:'r'+i,d:D(-i),n:'Mención'}]};
+  Object.assign(s.people.p0,{name:'Ana Prueba',emails:['ana@x.test'],title:'<b>Directora</b>',lastContact:D(-60),impPro:5}); Object.assign(s.people.p1,{name:'Ben Ficticio',jid:'9@lid',lastContact:D(-9)});
+  for(let i=0;i<30;i++) s.links['l'+i]={a:'p'+i,b:'p'+(i*7+3)%n,kind:'trabajo',level:i%3?'documentada':'inferida',note:'nota',evidence:[]};
+  ['fundraising','m&a','advisory'].forEach((p,k)=>{for(let i=0;i<5;i++) s.deals[`d${k}${i}`]={name:`Operación ${k}${i}`,pipeline:p,entity:i%2?'Empresa Uno':'Personal',stage:['reunión','análisis','propuesta'][k],status:'activo',lastActivity:D(-i*12),parties:[{p:'p'+i,role:'decisor'},{p:'p'+(i+9),role:'intermediario'}],owner:'hugo',orgs:['org-'+i],size:i%2?{amount:5e6*(i+1),currency:'USD',basis:'correo'}:null,revenue:i===1?{amount:1e5,currency:'EUR'}:null,evidence:[{s:'outlook',ref:'x',url:'https://x.test',d:D(-3),n:'Correo'}]}});
+  ['A','B','C','D'].forEach((a,i)=>{s.projects['pr'+i]={name:'Proyecto '+a,area:a,entity:'Empresa Uno',goal:'Meta',status:i===1?'bloqueado':'activo',blockers:i===1?['Falta firma']:[],next:'Paso',due:D(i*9),owner:'hugo',people:['p2'],evidence:[]}});
+  ['accion','decision','delegada','espera','compromiso','idea','inbox'].forEach((k,i)=>{for(let j=0;j<3;j++) s.tasks[`t${i}${j}`]={title:`Tarea ${k} ${j}`,kind:k,area:'ABCD'[(i+j)%4],owner:k==='delegada'?'p3':'hugo',waitingOn:k==='espera'?'p4':null,project:j===0?'d00':null,due:j?D(j*4-5):null,priority:j+1,status:'open',since:D(-9),confidence:'alta',evidence:[]}});
+  s.tasks.t00.title='Enviar informe';
+  s.goals.g1={name:'Horas de entreno',area:'D',value:8,unit:'h',target:12,trend:[...Array(10)].map((_,i)=>({d:D(-70+i*7),v:4+i%5})),evidence:[]};
+  s.events.e1={title:'Partido',start:D(0),end:D(0),allDay:true,area:'C',people:[],evidence:[]}; s.events.e2={title:'Comité inversión',start:D(2)+'T09:00:00Z',end:D(2)+'T10:00:00Z',area:'A',people:['p0'],evidence:[]};
+  s.reviews.r1={title:'¿Misma persona?',type:'duplicado',refs:['p5','p6'],detail:'Se parecen',evidence:[],options:[]}; s.reviews.r2={title:'Actualizar Ana',type:'cambio de cargo',refs:['p0'],patch:{op:'update',coll:'people',id:'p0',fields:{title:'Presidenta'}},evidence:[],options:[]};
+  s.meta={config:{name:'Prueba',email:'me@x.test',exclude:['secreto'],rotation:['Uno','Dos']},sync:{sources:{outlook:{label:'Outlook',ok:true},whatsapp:{label:'WhatsApp',ok:true},linkedin:{label:'LinkedIn',note:'Sin acceso'}}},week:{weeks:[...Array(6)].map((_,i)=>({week:D(-42+i*7),A:10+i,B:12,C:5,D:7}))},patterns:{list:[{title:'Patrón',detail:'Detalle'}]},coverage:{list:[{source:'Outlook',read:'100 correos',limits:['Muestra']}]}};
+  return s; }
