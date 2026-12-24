@@ -4,7 +4,9 @@
 
 | Decisión | Alternativas | Motivo |
 |---|---|---|
-| Artifact privado de claude.ai con su base de datos | Servidor propio con Postgres | Sin servidor ni contraseñas que custodiar. Cada conector funciona con la sesión del dueño. Coste: depende de claude.ai |
+| Aplicación web propia con API y Postgres | App nativa de App Store; artifact de claude.ai | Dirección propia, se instala en iPhone desde Safari y se actualiza sola. Coste: hay cuentas y claves que custodiar |
+| Passkeys (Face ID) y sesión opaca | Contraseña | Nada que recordar ni que robar por phishing |
+| Cifrado en la aplicación (AES-256-GCM) | Solo el del proveedor | La base solo ve identificadores, fechas y tamaños |
 | Documentos más un grafo en memoria | Base de grafos dedicada | Con unos cientos o miles de personas, las rutas se calculan al instante en el navegador |
 | Búsqueda por texto normalizado más asistente que consulta con herramientas | Índice vectorial | No exige enviar los datos a otro proveedor. Si el volumen crece mucho, conviene revisarlo |
 | Correcciones en una colección aparte | Editar el registro original | Ninguna sincronización puede pisar una corrección manual |
@@ -38,11 +40,12 @@ Una línea en el mapa exige un vínculo documentado (continua) o inferido (disco
 
 ## Privacidad
 
-- Base de datos legible y editable solo por el dueño, por regla del servidor.
-- El asistente y la sincronización envían a Claude los fragmentos que necesitan. No interviene ningún otro proveedor.
+- Toda la API exige sesión, salvo el acceso, el retorno de Microsoft (estado de un solo uso) y la tarea diaria (secreto).
+- Los tokens y claves viven en el servidor y nunca llegan al navegador. Las herramientas externas son una lista cerrada de solo lectura.
+- El asistente y la sincronización envían a Claude los fragmentos que necesitan. El servidor y la base los alojan los proveedores elegidos al instalar.
 - `meta/config.exclude` impide leer o guardar los asuntos que contengan esos términos.
 - El filtro de ámbito separa la vista por empresa o familia. No es un control de acceso: la app tiene un solo usuario.
-- Los gráficos y tipografías se cargan desde redes públicas de librerías; no reciben datos de la app.
+- Gráficos y tipografías se sirven desde la propia app; la política de contenido bloquea cualquier otro origen.
 
 ## Paquetes y registros sueltos
 

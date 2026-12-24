@@ -4,7 +4,7 @@ import {search,arr,norm,slug,isoLocal,openTask,uniq} from './core.js'; import {s
 const NAV=[['dashboard','Executive Dashboard'],['relationships','Relationships'],['network','Network Map'],['deals','Deals & Prospects'],['projects','Projects'],['tasks','Tasks & Delegations'],['family','Personal & Family'],['self','Self-Development'],['assistant','AI Assistant'],['review','Review Inbox'],0,['system','Sistema']];
 let open=null, stack=[], editing=false, dirty=false;
 const kv=f=>f;
-function nav(){ const n={review:pending().length,tasks:[...S.eff.tasks.values()].filter(t=>openTask(t)&&t.kind==='inbox').length}; $('#links').innerHTML=NAV.map(x=>x?`<a href="#${x[0]}"${UI.route===x[0]?' aria-current="page"':''}>${x[1]}${n[x[0]]?`<b>${n[x[0]]}</b>`:''}</a>`:'<hr>').join('');
+function nav(){ document.body.classList.remove('menu'); $('[data-menu]').setAttribute('aria-expanded','false'); for(const a of document.querySelectorAll('[data-tab]')) a.toggleAttribute('aria-current',a.dataset.tab===UI.route); $('[data-menu]').classList.toggle('on',!$(`[data-tab="${UI.route}"]`)); const n={review:pending().length,tasks:[...S.eff.tasks.values()].filter(t=>openTask(t)&&t.kind==='inbox').length}; $('#links').innerHTML=NAV.map(x=>x?`<a href="#${x[0]}"${UI.route===x[0]?' aria-current="page"':''}>${x[1]}${n[x[0]]?`<b>${n[x[0]]}</b>`:''}</a>`:'<hr>').join('');
   const es=uniq([...S.eff.deals.values(),...S.eff.projects.values()].map(d=>d.entity).filter(Boolean)).sort(); $('#scope').innerHTML=opts([['todo','Todos los ámbitos'],['pro','Solo profesional'],['per','Solo personal'],...es.map(e=>[e,e])],UI.scope); }
 function paint(force){
   const v=$('#view'), a=document.activeElement;
@@ -91,6 +91,7 @@ document.addEventListener('keydown',e=>{ const inp=/INPUT|TEXTAREA|SELECT/.test(
   if(e.key==='Enter'&&e.target.classList?.contains('card'))go(e.target.dataset.open);
   if(e.key==='Tab'&&open){const f=[...$('#sheet').querySelectorAll('button,a,input,select,textarea,summary')].filter(x=>x.offsetParent);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}} });
 $('#veil').onclick=()=>show(null);
+$('[data-menu]').onclick=e=>{const o=document.body.classList.toggle('menu');e.currentTarget.setAttribute('aria-expanded',o)};
 /* búsqueda global */
 const KN={people:'Persona',orgs:'Organización',deals:'Deal',projects:'Proyecto',tasks:'Tarea'};let hi=-1;
 $('#q').addEventListener('input',e=>{const r=search(S.eff,e.target.value,undefined,12);hi=-1;$('#hits').innerHTML=r.map(x=>`<button data-open="${x.c}:${esc(x.d.id)}"><span>${esc(x.d.name||x.d.title)}<br><small>${esc(x.c==='people'?[x.d.title,x.d.city].filter(Boolean).join(' · '):x.d.entity||x.d.stage||'')}</small></span><small>${KN[x.c]}</small></button>`).join('')||'<p class="none" style="padding:12px 14px;margin:0">Sin resultados.</p>';$('#hits').hidden=!e.target.value.trim()});

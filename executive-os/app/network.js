@@ -36,7 +36,7 @@ function tidy(texts,prio,wants){ const T=[...texts.nodes()].map(n=>({n,d:n.__dat
   for(const {n,d} of T){ n.style.display=''; if(!wants(d)){n.style.display='none';continue} const b=n.getBoundingClientRect(); if(used.some(u=>b.left<u.right&&b.right>u.left&&b.top<u.bottom&&b.bottom>u.top)) n.style.display='none'; else used.push(b); } }
 export function draw(){
   sim?.stop(); const el=$('#g'); if(!el) return; if(!globalThis.d3){el.outerHTML='<p class="none" style="padding:20px">La librería de gráficos no ha cargado. Recarga la página.</p>';return}
-  const d3=globalThis.d3, W=el.clientWidth||800, H=el.clientHeight||560, svg=d3.select(el), root=svg.append('g'); svg.attr('viewBox',[0,0,W,H]);
+  const d3=globalThis.d3, small=el.clientWidth<600&&!['geo','deal','explore'].includes(document.querySelector('[data-net][aria-pressed=true]')?.dataset.net), Z=small?1.9:1, W=(el.clientWidth||800)*Z, H=(el.clientHeight||560)*Z, svg=d3.select(el), root=svg.append('g'); svg.attr('viewBox',[0,0,W,H]).classed('dense',small);
   const zoom=d3.zoom().scaleExtent([.4,10]).on('zoom',e=>{root.attr('transform',e.transform);root.style('--k',e.transform.k);onz?.(e.transform.k)}); let onz=null; svg.call(zoom);
   const v=UI.f.net||'map', orgN=p=>arr(p.orgs).map(o=>rec('orgs',o)?.name).filter(Boolean).join(', ');
   const force=(nodes,links,fx,fy,label)=>{

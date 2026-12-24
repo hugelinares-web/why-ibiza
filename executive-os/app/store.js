@@ -3,7 +3,8 @@ import {COLLS,effective,oKey,isoLocal,arr} from './core.js';
 export const S={db:null,raw:Object.fromEntries(COLLS.map(c=>[c,[]])),over:{},meta:{},log:[],eff:effective({},{}),ready:false,error:null,since:null};
 const subs=new Set(); let tm=0;
 export const onChange=f=>subs.add(f);
-const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.eff=effective(S.raw,S.over);subs.forEach(f=>f())},50)};
+export const compute=()=>{S.eff=effective(S.raw,S.over)};
+const bump=()=>{clearTimeout(tm);tm=setTimeout(()=>{compute();subs.forEach(f=>f())},50)};
 const plain=o=>JSON.parse(JSON.stringify(o??null));
 const docs=s=>s.docs.map(d=>({...plain(d.data()),id:d.id}));
 // La carga masiva llega en paquetes (packs/{colección}-{n} = {coll,docs:{id:registro}}). Un registro suelto con el mismo id manda sobre el del paquete.
@@ -13,12 +14,12 @@ const body=({id,...d})=>d;
 const setPack=p=>{const {id,...d}=p;return Object.keys(d.docs).length?S.db.doc('packs/'+id).set(d):S.db.doc('packs/'+id).delete()};
 export const put=(coll,id,d)=>run(async()=>{ await S.db.doc(`${coll}/${id}`).set(plain(body({...d,id}))); });
 const drop=(coll,id)=>run(async()=>{ if(loose[coll].some(d=>d.id===id)) await S.db.doc(`${coll}/${id}`).delete(); for(const p of packs) if(p.coll===coll&&p.docs?.[id]){ const n=plain(p); delete n.docs[id]; await setPack(n); packs=packs.map(x=>x===p?n:x); } });
-export async function boot(){
+export async function boot({visit:track=true}={}){
   try{S.db=await globalThis.claude?.use?.('db')}catch{S.db=null}
-  if(!S.db){S.error='Abre esta página en Claude, con tu sesión iniciada, para ver tus datos.';bump();return}
+  if(!S.db){S.error='No hay conexión con tus datos.';bump();return}
   const need=new Set([...COLLS,'overrides','meta','packs']);
   const timer=setTimeout(()=>{if(need.size){S.error='Los datos tardan más de lo normal. La página sigue intentándolo.';bump()}},10000);
-  const got=(c,snap)=>{ if(snap.metadata.fromCache&&!snap.docs.length) return; need.delete(c); if(!need.size){S.ready=true;S.error=null;clearTimeout(timer);visit()} bump(); };
+  const got=(c,snap)=>{ if(snap.metadata.fromCache&&!snap.docs.length) return; need.delete(c); if(!need.size){S.ready=true;S.error=null;clearTimeout(timer);if(track)visit()} bump(); };
   const err=e=>{S.error='No se pueden leer los datos ('+e.code+').';bump()};
   for(const c of COLLS) S.db.collection(c).onSnapshot(s=>{loose[c]=docs(s);compose();got(c,s)},err);
   S.db.collection('packs').onSnapshot(s=>{packs=docs(s);compose();got('packs',s)},err);

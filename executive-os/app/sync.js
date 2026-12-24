@@ -17,18 +17,19 @@ const AUTO=/no-?reply|donotreply|newsletter|notifications?@|mailer|marketing|uns
 const blocked=t=>{const n=norm(t);return arr(S.meta.config?.exclude).some(x=>x&&n.includes(norm(x)))};
 const digits=s=>String(s||'').replace(/\D/g,'');
 export function index(){ const e=new Map(),j=new Map(); for(const p of S.eff.people.values()){ arr(p.emails).forEach(x=>e.set(norm(x),p)); arr(p.phones).forEach(x=>digits(x).length>7&&j.set(digits(x),p)); if(p.jid) j.set(p.jid,p); } return {e,j}; }
-export async function sync(say=()=>{}){
+export async function sync(say=()=>{},{deep=false,by='app'}={}){
+  const PAGES=deep?6:1, CHATS=deep?35:14;
   const now=new Date(), st=JSON.parse(JSON.stringify(S.meta.sync||{sources:{}})), src=st.sources??={}, items=[], touch=new Map(), idx=index(), today=isoLocal(now);
   const floor=new Date(now-7*864e5).toISOString(), from=k=>{const c=src[k]?.cursor;return c&&c>floor?c:floor};
   const seen=(p,d,ch,by)=>{ if(p&&d>(p.lastContact||'')&&d>(touch.get(p.id)?.lastContact||'')) touch.set(p.id,{lastContact:d,lastChannel:ch,lastBy:by}); };
   const step=async(k,label,f)=>{ if(src[k]?.off) return; say(label); try{ const r=await f(from(k)); src[k]={...src[k],label:src[k]?.label||label,ok:true,error:null,at:now.toISOString(),cursor:r.partial||now.toISOString(),last:r.note}; }catch(e){ src[k]={...src[k],label:src[k]?.label||label,ok:false,error:(e.code||'error')+': '+String(e.message||e).slice(0,160),errorAt:now.toISOString()}; } };
   const me=norm(S.meta.config?.email||'');
   await step('outlook','Correo profesional',async a=>{ let n=0,more=false;
-    for(const folder of ['Inbox','Sent Items']){ const r=await call(T.mail,{folderName:folder,afterDateTime:a,order:'newest',limit:25});
-      for(const m of r){ if(!m?.id){ if(m?.nextOffset) more=true; continue; } const sent=folder!=='Inbox'; if(!sent&&(AUTO.test(m.sender)||/unsubscribe/i.test(m.summary||'')&&!idx.e.has(norm(m.sender)))) continue; if(blocked([m.subject,m.sender,m.summary,m.recipients].join(' '))) continue;
+    for(const folder of ['Inbox','Sent Items']){ const r=[]; let off=0; for(let p=0;p<PAGES&&off!=null;p++){ const q=await call(T.mail,{folderName:folder,afterDateTime:a,order:'newest',limit:25,offset:off}); r.push(...q); off=q.find(x=>x?.nextOffset)?.nextOffset??null; } if(off!=null) more=true;
+      for(const m of r){ if(!m?.id) continue; const sent=folder!=='Inbox'; if(!sent&&(AUTO.test(m.sender)||/unsubscribe/i.test(m.summary||'')&&!idx.e.has(norm(m.sender)))) continue; if(blocked([m.subject,m.sender,m.summary,m.recipients].join(' '))) continue;
         n++; const d=(m.receivedDateTime||m.sentDateTime||'').slice(0,10); const who=sent?arr(m.recipients):[m.sender]; who.length<9&&who.forEach(x=>seen(idx.e.get(norm(x)),d,'correo',sent?'hugo':'them'));
         items.push({k:'m'+items.length,s:'outlook',ref:m.uri,url:m.webLink,d,from:sent?'HUGO':`${m.senderName||''} <${m.sender}>`,to:sent?arr(m.recipients).slice(0,6).join(', '):'HUGO',text:`${m.subject}: ${m.summary||''}`.replace(/[\u034f\u200c\s]+/g,' ').slice(0,480)}); } }
-    return {note:`${n} correos nuevos${more?' (hay más: la revisión diaria los completa)':''}`}; });
+    return {note:`${n} correos nuevos${more?' (hay más sin leer en este periodo)':''}`}; });
   await step('outlook-cal','Calendario',async a=>{ const r=[]; let n=0, skip=arr(S.meta.config?.calSkip).map(norm);
     for(let off=0,p=0;p<14&&off!=null;p++){ const q=await call(T.cal,{query:'*',afterDateTime:a,beforeDateTime:new Date(+now+21*864e5).toISOString(),order:'oldest',limit:25,offset:off}); r.push(...q); off=q.find(x=>x?.nextOffset)?.nextOffset??null; }
     for(const v of r){ if(!v?.id||v.isCancelled||skip.some(x=>norm(v.subject).includes(x))||blocked([v.subject,v.organizer,v.attendees,v.summary].join(' '))) continue; n++; const start=(v.start?.dateTime||'').slice(0,19)+'Z', end=(v.end?.dateTime||'').slice(0,19)+'Z';
@@ -38,10 +39,10 @@ export async function sync(say=()=>{}){
   await step('whatsapp','WhatsApp',async a=>{ const l=(await call(T.chats,{reason:'Incremental update of the private CRM'}))[0]; let n=0;
     const act=arr(l?.chats).filter(c=>c.lastMessageAt>a&&(!c.isGroup||c.participantCount<=15)&&!blocked(c.name)); const pers=c=>idx.j.get(c.jid)||arr(c.jids).map(x=>idx.j.get(x)||idx.j.get(digits(x.split('@')[0]))).find(Boolean)||idx.j.get(digits(c.phoneNumber));
     act.sort((x,y)=>{const w=c=>{const p=pers(c);return p?Math.max(p.impPersonal||0,p.impPro||0):c.isGroup?1:0};return w(y)-w(x)});
-    for(const c of act.slice(0,14)){ const p=pers(c), r=(await call(T.msgs,{jid:c.jid,since:a,limit:30,reason:'Incremental update of the private CRM'}))[0]; const ms=arr(r?.messages).filter(m=>m.text&&!blocked(m.text)).reverse(); if(!ms.length) continue; n+=ms.length;
+    for(const c of act.slice(0,CHATS)){ const p=pers(c), r=(await call(T.msgs,{jid:c.jid,since:a,limit:30,reason:'Incremental update of the private CRM'}))[0]; const ms=arr(r?.messages).filter(m=>m.text&&!blocked(m.text)).reverse(); if(!ms.length) continue; n+=ms.length;
       const last=ms.at(-1); if(p) seen(p,last.timestamp.slice(0,10),'whatsapp',last.fromMe?'hugo':'them');
       items.push({k:'w'+items.length,s:'whatsapp',ref:`${c.jid}#${last.id}`,d:last.timestamp.slice(0,10),from:c.isGroup?'Grupo '+c.name:c.name,to:'HUGO',text:ms.map(m=>(m.fromMe?'HUGO':m.author||c.name)+': '+m.text).join('\n').slice(-1100)}); }
-    return {note:`${n} mensajes en ${Math.min(act.length,14)} de ${act.length} chats activos`}; });
+    return {note:`${n} mensajes en ${Math.min(act.length,CHATS)} de ${act.length} chats activos`}; });
   const errs=Object.values(src).filter(x=>x.ok===false).length;
   for(const [id,f] of touch) await patchBase('people',id,Object.fromEntries(Object.entries(f).filter(([k])=>!S.eff.people.get(id)._locked.includes(k))),{quiet:true});
   let res={auto:[],review:[],dropped:0}, aiErr=null;
@@ -50,7 +51,7 @@ export async function sync(say=()=>{}){
   for(const o of res.auto) o.create?await create(o.coll,o.id,{...o.fields,evidence:o.evidence},'sync',o.why):await patchBase(o.coll,o.id,o.fields,{why:o.why,evidence:o.evidence});
   for(const r of res.review) await putReview('s-'+slug(r.title).slice(0,50)+'-'+today,r);
   if(aiErr) for(const k of ['outlook','whatsapp']) if(src[k]) src[k].cursor=S.meta.sync?.sources?.[k]?.cursor||floor; // no avanzar: se reintenta
-  st.lastRun={at:now.toISOString(),by:'app',contacts:touch.size,auto:res.auto.length,review:res.review.length,dropped:res.dropped,errors:errs+(aiErr?1:0),aiErr}; await setMeta('sync',st);
+  st.lastRun={at:now.toISOString(),by,contacts:touch.size,auto:res.auto.length,review:res.review.length,dropped:res.dropped,errors:errs+(aiErr?1:0),aiErr}; await setMeta('sync',st);
   if(errs||aiErr) await audit([{by:'sync',ref:'sistema',name:'Sincronización',field:'error',from:null,to:aiErr||Object.values(src).filter(x=>x.ok===false).map(x=>x.label+': '+x.error).join(' | ')}]);
   return st.lastRun;
 }
