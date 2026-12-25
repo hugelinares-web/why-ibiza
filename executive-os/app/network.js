@@ -1,22 +1,26 @@
 // Vistas de red. Trazo continuo = vínculo documentado; discontinuo = inferido. Compartir empresa se ve por agrupación, nunca como línea.
-import {S} from './store.js'; import {$,esc,all,rec,lk,li,list,opts,tip,UI,people,day,nm,safe} from './ui.js';
+import {S} from './store.js'; import {$,esc,all,rec,lk,li,list,opts,tip,UI,people,day,nm,safe,phone,filt} from './ui.js';
 import {arr,connect,introRoutes,itemPeople,dealPeople,liveDeal,liveProject,norm,uniq} from './core.js'; import {cityXY,cityKey,countryKey,countryEN} from './geo.js';
 const G=[['familia','Familia','#257de0'],['amigo','Amigos','#00b894'],['negocio','Negocio','#f47230'],['asesor','Asesores y proveedores','#8a3fb0'],['equipo','Equipo y compañeros','#c99700'],['social','Social, deporte, colegio','#8b949b']];
 export const group=p=>{const r=arr(p.relation).map(norm);return r.includes('familia')?0:r.includes('amigo')?1:r.some(x=>['socio','inversor','cliente'].includes(x))?2:r.some(x=>['asesor','proveedor'].includes(x))?3:r.some(x=>['equipo','companero'].includes(x))?4:5};
 const imp=p=>UI.f.by==='per'?+p.impPersonal||0:UI.f.by==='pro'?+p.impPro||0:Math.max(+p.impPersonal||0,+p.impPro||0);
 const key=(l=1)=>`<div class="key">${G.map(g=>`<span><i style="--c:${g[2]}"></i>${g[1]}</span>`).join('')}${l?'<span><i class="ln"></i>documentado</span><span><i class="ln d"></i>inferido</span>':''}</div>`;
-const V=[['map','Relationship Map'],['org','Company Clusters'],['geo','Geographic Map'],['circles','Social Circles'],['explore','Connection Explorer'],['deal','Deal Network']];
+const V=[['map','Relaciones'],['org','Empresas'],['geo','Geografía'],['circles','Círculos'],['explore','Conexiones'],['deal','Operaciones']];
 const ppl=(sel)=>`<option value="">Elige persona</option>`+opts([...S.eff.people.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p.id,p.name]),sel);
+// En el móvil el mapa abre centrado en la persona con más vínculos; '' = toda la red, elegida a mano.
+const center=()=>{ if(UI.f.center!==undefined||!phone()) return rec('people',UI.f.center)?UI.f.center:''; const n=new Map(), up=i=>n.set(i,(n.get(i)||0)+1);
+  for(const l of S.eff.links.values()){up(l.a);up(l.b)} for(const k of ['deals','projects']) for(const d of S.eff[k].values()) itemPeople(k,d).forEach(up);
+  return all('people').filter(p=>n.has(p.id)).sort((a,b)=>imp(b)-imp(a)||n.get(b.id)-n.get(a.id))[0]?.id||''; };
 export function html(){
-  const f=UI.f, v=f.net||'map'; let c='';
-  if(v==='map') c=`<div class="bar"><label>Centrar en <select id="n-c" data-f="center">${ppl(f.center).replace('Elige persona','Toda mi red')}</select></label><select id="n-g" data-f="grp" aria-label="Tipo">${opts([['','Todos los tipos'],...G.map((g,i)=>[i,g[1]])],f.grp)}</select><select id="n-m" data-f="min" aria-label="Importancia mínima">${opts([[3,'Importancia 3 o más'],[4,'Importancia 4 o más'],[5,'Solo 5'],[0,'Todos']],f.min??3)}</select><select id="n-b" data-f="by" aria-label="Tamaño">${opts([['','Tamaño: máxima'],['per','Tamaño: personal'],['pro','Tamaño: profesional']],f.by)}</select></div><div class="canvas"><svg id="g" role="img" aria-label="Mapa de relaciones"></svg></div>${key()}<p class="soft" id="gn"></p>`;
+  const f=UI.f, v=f.net||'map', cen=center(); let c='';
+  if(v==='map') c=`${cen?`<div class="bar filt"><label>Centrar en <select id="n-c" data-f="center">${ppl(cen).replace('Elige persona','Toda mi red')}</select></label><button class="btn q" data-act="wholenet">Ver toda la red</button></div>`:filt(`<label>Centrar en <select id="n-c" data-f="center">${ppl(cen).replace('Elige persona','Toda mi red')}</select></label>`,`<select id="n-g" data-f="grp" aria-label="Tipo">${opts([['','Todos los tipos'],...G.map((g,i)=>[i,g[1]])],f.grp)}</select><select id="n-m" data-f="min" aria-label="Importancia mínima">${opts([[3,'Importancia 3 o más'],[4,'Importancia 4 o más'],[5,'Solo 5'],[0,'Todos']],f.min??3)}</select><select id="n-b" data-f="by" aria-label="Tamaño">${opts([['','Tamaño: máxima'],['per','Tamaño: personal'],['pro','Tamaño: profesional']],f.by)}</select>`,['grp','min','by'])}<div class="canvas"><svg id="g" role="img" aria-label="Mapa de relaciones"></svg></div>${key()}<p class="soft" id="gn"></p><div id="near"></div>`;
   if(v==='org') c=`<div class="split"><div><div class="canvas"><svg id="g" role="img" aria-label="Personas por organización"></svg></div>${key(0)}</div><div class="side" id="pane"></div></div>`;
   if(v==='geo') c=`<div class="split"><div class="canvas"><svg id="g" role="img" aria-label="Mapa mundial de contactos"></svg></div><div class="side" id="pane"></div></div>`;
   if(v==='circles') c=`<div class="canvas"><svg id="g" role="img" aria-label="Círculos sociales"></svg></div>${key(0)}`;
   if(v==='explore') c=`<div class="bar"><select id="n-a" data-f="xa" aria-label="Persona A">${ppl(f.xa)}</select><span>con</span><select id="n-z" data-f="xb" aria-label="Persona B">${ppl(f.xb)}</select></div><div id="pane">${explorer()}</div>`;
   if(v==='deal'){const ds=all('deals').filter(d=>dealPeople(d).length||arr(d.orgs).length).sort((a,b)=>a.name.localeCompare(b.name)); if(!rec('deals',f.deal)) f.deal=ds.sort((a,b)=>dealPeople(b).length-dealPeople(a).length)[0]?.id;
     c=`<div class="bar"><select id="n-d" data-f="deal" aria-label="Operación">${opts(ds.map(d=>[d.id,d.name]),f.deal)}</select>${f.deal?lk('deals',f.deal,'Abrir ficha'):''}</div><div class="split"><div><div class="canvas"><svg id="g" role="img" aria-label="Participantes de la operación"></svg></div>${key()}</div><div class="side" id="pane">${dealSide(f.deal)}</div></div>`;}
-  return `<h1>Network Map</h1><div class="tabs">${V.map(([k,t])=>`<button data-net="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>${c}`;
+  return `<h1>Mapa de relaciones</h1><div class="tabs">${V.map(([k,t])=>`<button data-net="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>${c}`;
 }
 const roleOf=(d,p)=>uniq(arr(d.parties).filter(x=>x.p===p).map(x=>x.role)).join(', ')||(d.owner===p?'responsable':d.introducedBy===p?'presentó la operación':'equipo');
 const dealSide=id=>{const d=rec('deals',id);return d?`<h2>Participantes</h2>${list(dealPeople(d).filter(p=>rec('people',p)).map(p=>li(lk('people',p),esc([roleOf(d,p),arr(rec('people',p).orgs).map(o=>rec('orgs',o)?.name).filter(Boolean).join(', ')].filter(Boolean).join(' · ')))),'Sin participantes identificados.')}${arr(d.orgs).length?`<h2 style="margin-top:18px">Organizaciones</h2>${list(arr(d.orgs).map(o=>li(lk('orgs',o),'')))}`:''}`:'<p class="none">No hay operaciones con participantes.</p>'};
@@ -25,7 +29,7 @@ function explorer(){
   if(!xb||xa===xb){const r=introRoutes(S.eff,xa),p=rec('people',xa);return `<h2>Quién conecta con ${esc(p?.name)}</h2>${list(r.map(x=>li(lk('people',x.via.id),`${esc(x.link.kind)} · ${x.link.level}${x.link.note?' · '+esc(x.link.note):''}`)),'No hay vínculos de terceros documentados con esta persona. Tu relación directa está en su ficha.')}`}
   const r=connect(S.eff,xa,xb), chain=p=>p.map(i=>lk('people',i)).join(' → ');
   return `<div class="cols"><section><h2>Ruta entre ambos</h2>${r.documented?`<p>${chain(r.documented)}</p><p class="ok">Todos los pasos están documentados.</p>`:r.any?`<p>${chain(r.any)}</p><p class="warn">Incluye al menos un vínculo inferido. Confírmalo antes de usarlo.</p>`:'<p>No hay ruta documentada entre ellos, aparte de que tú conoces a ambos.</p>'}${r.direct.map(l=>`<p class="soft">Vínculo directo: ${esc(l.kind)} (${l.level})${l.note?'. '+esc(l.note):''}</p>`).join('')}</section>
-  <section><h2>Contactos en común</h2>${list(r.common.map(i=>li(lk('people',i),'')),'Ninguno documentado, aparte de ti.')}</section><section><h2>Asuntos compartidos</h2>${list([...r.deals.map(d=>li(lk('deals',d.id),'Deal')),...r.projects.map(d=>li(lk('projects',d.id),'Proyecto')),...r.events.map(d=>li(esc(d.title),'Reunión · '+day(d.start)))],'Ninguno.')}</section>
+  <section><h2>Contactos en común</h2>${list(r.common.map(i=>li(lk('people',i),'')),'Ninguno documentado, aparte de ti.')}</section><section><h2>Asuntos compartidos</h2>${list([...r.deals.map(d=>li(lk('deals',d.id),'Operación')),...r.projects.map(d=>li(lk('projects',d.id),'Proyecto')),...r.events.map(d=>li(esc(d.title),'Reunión · '+day(d.start)))],'Ninguno.')}</section>
   <section><h2>Coincidencias sin confirmar</h2>${list(r.sameOrg.map(o=>li(lk('orgs',o),'Ambos figuran en esta organización. No prueba que se conozcan.')),'Ninguna.')}</section></div>`;
 }
 const openRec=k=>document.dispatchEvent(new CustomEvent('open-rec',{detail:k}));
@@ -36,7 +40,7 @@ function tidy(texts,prio,wants){ const T=[...texts.nodes()].map(n=>({n,d:n.__dat
   for(const {n,d} of T){ n.style.display=''; if(!wants(d)){n.style.display='none';continue} const b=n.getBoundingClientRect(); if(used.some(u=>b.left<u.right&&b.right>u.left&&b.top<u.bottom&&b.bottom>u.top)) n.style.display='none'; else used.push(b); } }
 export function draw(){
   sim?.stop(); const el=$('#g'); if(!el) return; if(!globalThis.d3){el.outerHTML='<p class="none" style="padding:20px">La librería de gráficos no ha cargado. Recarga la página.</p>';return}
-  const d3=globalThis.d3, small=el.clientWidth<600&&!['geo','deal','explore'].includes(document.querySelector('[data-net][aria-pressed=true]')?.dataset.net), Z=small?1.9:1, W=(el.clientWidth||800)*Z, H=(el.clientHeight||560)*Z, svg=d3.select(el), root=svg.append('g'); svg.attr('viewBox',[0,0,W,H]).classed('dense',small);
+  const d3=globalThis.d3, vw=UI.f.net||'map', cen=vw==='map'?center():'', slim=el.clientWidth<600, small=slim&&!cen&&!['geo','deal','explore'].includes(vw), Z=small?1.9:slim&&cen?1.15:1, W=(el.clientWidth||800)*Z, H=(el.clientHeight||560)*Z, svg=d3.select(el), root=svg.append('g'); svg.attr('viewBox',[0,0,W,H]).classed('dense',small);
   const zoom=d3.zoom().scaleExtent([.4,10]).on('zoom',e=>{root.attr('transform',e.transform);root.style('--k',e.transform.k);onz?.(e.transform.k)}); let onz=null; svg.call(zoom);
   const v=UI.f.net||'map', orgN=p=>arr(p.orgs).map(o=>rec('orgs',o)?.name).filter(Boolean).join(', ');
   const force=(nodes,links,fx,fy,label)=>{
@@ -53,12 +57,18 @@ export function draw(){
   const edges=ids=>[...S.eff.links.values()].filter(l=>ids.has(l.a)&&ids.has(l.b)).map(l=>({source:l.a,target:l.b,level:l.level}));
   if(v==='map'){
     const f=UI.f; let ps=all('people'), note;
-    if(f.center&&rec('people',f.center)){ const c=f.center, ids=new Set([c]), extra=[], el2=[];
+    if(cen){ const c=cen, ids=new Set([c]), extra=[], el2=[];
       for(const l of S.eff.links.values()) if(l.a===c||l.b===c) ids.add(l.a===c?l.b:l.a);
-      for(const [k,col] of [['deals','var(--ink)'],['projects','var(--soft)']]) for(const d of S.eff[k].values()){const pp=itemPeople(k,d);if(!pp.includes(c))continue;extra.push({id:k+d.id,label:d.name,color:col,r:9,open:k+':'+d.id,tip:(k==='deals'?'Deal: ':'Proyecto: ')+d.name});pp.forEach(p=>{if(rec('people',p)){ids.add(p);el2.push({source:k+d.id,target:p,level:'documentada'})}})}
+      for(const [k,col] of [['deals','var(--ink)'],['projects','var(--soft)']]) for(const d of S.eff[k].values()){const pp=itemPeople(k,d);if(!pp.includes(c))continue;extra.push({id:k+d.id,label:d.name,color:col,r:9,open:k+':'+d.id,tip:(k==='deals'?'Operación: ':'Proyecto: ')+d.name});pp.forEach(p=>{if(rec('people',p)){ids.add(p);el2.push({source:k+d.id,target:p,level:'documentada'})}})}
       for(const o of arr(rec('people',c).orgs)) if(rec('orgs',o)){extra.push({id:'o'+o,label:rec('orgs',o).name,color:'var(--accent)',r:10,open:'orgs:'+o,tip:'Organización: '+rec('orgs',o).name});el2.push({source:'o'+o,target:c,level:'documentada'})}
-      const ns=[...ids].map(i=>rec('people',i)).filter(Boolean).map(node); ns.find(n=>n.id===c).r=26; ns.push(...extra);
-      force(ns,[...edges(ids),...el2],W/2,H/2,()=>true); note=`Vista centrada en ${rec('people',c).name}. Negro: deals; gris: proyectos; rojo: organizaciones.`;
+      let ns=[...ids].map(i=>rec('people',i)).filter(Boolean).map(node), ex=extra, near=ns.filter(n=>n.id!==c).sort((a,b)=>b.imp-a.imp||a.label.localeCompare(b.label)); ns.find(n=>n.id===c).r=26;
+      if(slim){ const direct=new Set([...S.eff.links.values()].filter(l=>l.a===c||l.b===c).map(l=>l.a===c?l.b:l.a)); near.sort((a,b)=>direct.has(b.id)-direct.has(a.id)); // pocos nodos legibles; el resto, en lista
+        const keep=new Set([c,...near.slice(0,8).map(n=>n.id)]); ns=ns.filter(n=>keep.has(n.id)); ex=extra.filter(e=>e.id[0]!=='p').slice(0,4); for(const n of [...ns,...ex]) if(n.label.length>17) n.label=n.label.slice(0,16).trim()+'…';
+        const rows=near.map(n=>li(lk('people',n.id,rec('people',n.id).name,'st'),esc(rec('people',n.id).title||G[n.g][1]))); $('#near').innerHTML=near.length?`<h2 style="margin-top:18px">Personas vinculadas (${near.length})</h2>${list(rows)}`:''; }
+      ns.push(...ex); let on=new Set(ns.map(n=>n.id));
+      if(slim){ const tied=new Set([c]); for(const l of [...edges(ids),...el2]) if(on.has(l.source)&&on.has(l.target)){tied.add(l.source);tied.add(l.target)} ns=ns.filter(n=>tied.has(n.id)); on=new Set(ns.map(n=>n.id));
+        const o=ns.filter(n=>n.id!==c); ns.forEach(n=>{ if(n.id===c){n.fx=W/2;n.fy=H/2;return} const i=o.indexOf(n), t=i/o.length*2*Math.PI-Math.PI/2, k=i%2?.72:1; n.fx=W/2+Math.cos(t)*(W/2-62)*k; n.fy=H/2-6+Math.sin(t)*(H/2-34)*k; }); }
+      force(ns,[...edges(ids),...el2].filter(l=>on.has(l.source)&&on.has(l.target)),W/2,H/2,()=>true); note=`Vista centrada en ${rec('people',c).name}. Negro: operaciones; gris: proyectos; rojo: organizaciones.`;
     } else { const min=+(f.min??3); ps=ps.filter(p=>imp(p)>=min&&(f.grp===undefined||f.grp===''||group(p)===+f.grp)).sort((a,b)=>imp(b)-imp(a)); const tot=ps.length; ps=ps.slice(0,110); const ids=new Set(ps.map(p=>p.id));
       const pos=[[.2,.27],[.5,.24],[.8,.35],[.76,.8],[.45,.78],[.17,.76]], one=f.grp!==undefined&&f.grp!=='';
       force(ps.map(node),edges(ids),d=>one?W/2:pos[d.g][0]*W,d=>one?H/2:pos[d.g][1]*H,d=>d.imp>=(ps.length>60?5:4)||ps.length<30); note=`${ps.length} de ${tot} personas con este filtro. Acerca para ver más nombres; elige una persona para centrar la vista.`; }

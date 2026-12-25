@@ -28,7 +28,7 @@
    - sin cita válida: se descarta;
    - campo corregido a mano: no se toca;
    - cambio con prueba explícita: se aplica y queda en el historial;
-   - persona u operación nueva, o inferencia: Review Inbox;
+   - persona u operación nueva, o inferencia: «Por revisar»;
    - tarea nueva: Inbox.
 4. Si falla el análisis, el cursor no avanza y se reintenta.
 

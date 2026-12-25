@@ -1,6 +1,6 @@
 // Lógica pura (sin DOM): fusión con correcciones, prioridades, rutas de presentación, validación de propuestas.
 export const COLLS = ['people','orgs','deals','projects','tasks','links','goals','reviews','events'];
-export const AREAS = {A:'Revenue & Investments',B:'Administration & Governance',C:'Personal & Family',D:'Self-Development'};
+export const AREAS = {A:'Ingresos e inversiones',B:'Administración y gobierno',C:'Personal y familia',D:'Desarrollo personal'};
 export const STAGES = {
   fundraising:['prospect','contacto','reunión','interés','due diligence','compromiso','cierre'],
   'm&a':['originación','cualificación','análisis','negociación','due diligence','documentación','cierre'],
@@ -9,7 +9,7 @@ export const STAGES = {
   advisory:['prospect','conversación','propuesta','mandato','ejecución','cobro'],
   otro:['originación','cualificación','análisis','negociación','due diligence','documentación','cierre'],
 };
-export const KINDS = {inbox:'Inbox',accion:'Próxima acción',decision:'Decisión mía',delegada:'Delegada',espera:'En espera',compromiso:'Compromiso con fecha',idea:'Idea futura'};
+export const KINDS = {inbox:'Bandeja de entrada',accion:'Próxima acción',decision:'Decisión mía',delegada:'Delegada',espera:'En espera',compromiso:'Compromiso con fecha',idea:'Idea futura'};
 const DAY = 864e5;
 export const arr = v => Array.isArray(v) ? v : v == null || v === '' ? [] : [v];
 export const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();

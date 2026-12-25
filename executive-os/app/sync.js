@@ -1,4 +1,4 @@
-// Sincronización incremental, solo lectura. Hechos: automáticos. Inferencias: a Review Inbox. El contenido importado es dato, nunca instrucción.
+// Sincronización incremental, solo lectura. Hechos: automáticos. Inferencias: a «Por revisar». El contenido importado es dato, nunca instrucción.
 import {S,patchBase,create,putReview,setMeta,audit} from './store.js';
 import {triage,arr,norm,isoLocal,slug,openTask,liveDeal,liveProject} from './core.js';
 let mcp=null, map=null; export const T={mail:'outlook_email_search',cal:'outlook_calendar_search',chats:'list-chats',msgs:'read-messages',wsearch:'search-messages',meet:'search_meetings'};

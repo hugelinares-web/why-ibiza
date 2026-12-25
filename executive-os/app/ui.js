@@ -29,3 +29,11 @@ export const inScope=(c,d)=>{const s=UI.scope;if(s==='todo')return true;const as
   const e=norm(s); if(c==='tasks'){const p=rec('deals',d.project)||rec('projects',d.project);return norm(d.entity||p?.entity)===e} if(c==='people')return [...S.eff.deals.values(),...S.eff.projects.values()].some(x=>norm(x.entity)===e&&[...arr(x.people),...arr(x.team),x.owner,...arr(x.parties).map(p=>p.p)].includes(d.id)); return norm(d.entity)===e};
 export const all=c=>[...S.eff[c].values()].filter(d=>inScope(c,d));
 export const today=()=>isoLocal();
+
+/* Nombres visibles de valores guardados; el dato no cambia */
+const ES={fundraising:'captación de fondos','m&a':'fusiones y adquisiciones',advisory:'asesoría',prospect:'prospecto'};
+export const es=v=>ES[v]||v||'';
+export const phone=()=>matchMedia('(max-width:820px)').matches;
+/* Barra de filtros: en el móvil quedan tras un botón que indica cuántos hay activos */
+export const filt=(lead,more,keys,tail='')=>{const n=keys.filter(k=>UI.f[k]).length,o=!!UI.f.fo;return `<div class="bar filt${o?' open':''}">${lead}<button class="btn q fb" data-act="filters" aria-expanded="${o}">${o?'Ocultar':'Filtrar'}${n?` (${n})`:''}</button><div class="more">${more}</div>${tail}</div>`};
+export const add=(act,t)=>`<button class="btn q add" data-act="${act}" aria-label="${t}"><span>${t}</span></button>`;
