@@ -6,7 +6,7 @@ for(const p of ['/db','/tools','/host']) assert.equal((await fetch(O+'/api'+p)).
 for(const p of ['/db','/tool','/ai','/ai/json','/ms/connect','/ms/disconnect','/device/code','/device/remove','/logout']) assert.equal((await post(p,{})).status,401,p);
 assert.equal((await post('/auth/login-options',{},{origin:'https://malo.test'})).status,403); assert.equal((await fetch(O+'/api/cron')).status,401); assert.equal((await fetch(O+'/api/ms/callback?state=x&code=y')).status,400);
 assert.equal((await post('/auth/register-options',{code:'incorrecto'})).status,403);
-const b=await chromium.launch(), errs=[], ctx=await b.newContext({...devices['iPhone 15']}), p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+const b=await chromium.launch(), errs=[], ctx=await b.newContext({...devices['iPhone 15'],timezoneId:'Asia/Dubai'}), p=await ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
 const cdp=await ctx.newCDPSession(p); await cdp.send('WebAuthn.enable'); await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
 await p.goto(O); await p.waitForSelector('#gate'); if(shots) await p.screenshot({path:shots+'/w-login.png'});
 await p.fill('#g-code',sv.env.SETUP_CODE); await p.click('#gate .btn.q'); await p.waitForSelector('#gate',{state:'detached'}); await p.waitForSelector('#view h1');
@@ -18,6 +18,7 @@ const raw=(await sv.g.query('select data from docs where data is not null')).row
 // recargar conserva sesión y datos
 await p.evaluate(()=>location.hash='dashboard'); await p.reload(); await p.waitForSelector('.top3');
 for(const r of ['dashboard','relationships','network','deals','projects','tasks','family','self','assistant','review','system']){await p.evaluate(r=>location.hash=r,r);await p.waitForTimeout(r==="network"?900:200);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'desborda '+r);if(shots)await p.screenshot({path:`${shots}/w-${r}.png`})}
+if(shots){ const d=await (await b.newContext({storageState:await ctx.storageState(),viewport:{width:1440,height:900},deviceScaleFactor:2,timezoneId:'Asia/Dubai'})).newPage(); await d.goto(O); await d.waitForSelector('#nav a'); for(const r of ['dashboard','network']){ await d.evaluate(r=>location.hash=r,r); await d.waitForTimeout(1500); await d.screenshot({path:`${shots}/d-${r}.png`}); } await d.close(); }
 await p.evaluate(()=>location.hash='dashboard'); await p.click('[data-menu]'); await p.waitForSelector('#nav #links a'); if(shots) await p.screenshot({path:shots+'/w-menu.png'}); await p.click('#links a[href="#family"]'); await p.waitForFunction(()=>!document.body.classList.contains('menu')); await p.click('[data-tab=deals]'); await p.waitForFunction(()=>location.hash==='#deals');
 // Outlook
 await p.evaluate(()=>location.hash='system'); await p.waitForSelector('[data-host=ms-on]'); const state=await p.evaluate(async()=>new URL((await (await fetch('/api/ms/connect',{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).json()).url).searchParams.get('state'));
